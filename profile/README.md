@@ -335,7 +335,7 @@ O **Supabase Realtime** garante que alterações feitas em um sistema sejam imed
 
 | Ambiente | URL | Descrição |
 |-----------|-----|-----------|
-| **Produção** | `https://gestaozesystem.com` | Sistema principal em uso |
+| **Produção** | `https://gestao.restpedacinhodoceu.com.br` | Sistema principal em uso |
 | **Mobile** | `https://expo.dev/@gestaoze/app` | App distribuído via Expo |
 | **Supabase Project** | `https://app.supabase.io/project/gestaoze` | Banco de dados e autenticação |
 
