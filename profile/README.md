@@ -1,400 +1,138 @@
 <div align="center">
 
-# 🏢 GestaoZe System – Plataforma Integrada de Gestão Empresarial
+<img src="https://avatars.githubusercontent.com/u/231358661?v=4&s=208" alt="Sistemas Restaurante Pedacinho do Céu" width="104" />
 
-<img width="700" height="700" alt="gestao de estoque" src="https://github.com/user-attachments/assets/5ea68abf-e440-48c3-a250-6a5a5b45b1b2" />
+# Sistemas Restaurante Pedacinho do Céu
 
-[![Android](https://img.shields.io/badge/Android%20App-React%20Native%20%2B%20Expo-61DAFB)](https://github.com/gestaozesystem/app)
-[![Web](https://img.shields.io/badge/Sistema%20Empresarial-Next.js%20%2B%20Supabase-blue)](https://github.com/gestaozesystem/web)
-[![Banco de Dados](https://img.shields.io/badge/Database-Supabase%20(PostgreSQL)-green)](https://supabase.com)
-[![License](https://img.shields.io/badge/license-MIT-brightgreen)](LICENSE)
-[![Status](https://img.shields.io/badge/status-Ativo-success)](https://github.com/gestaozesystem)
+**Os sistemas que nasceram dentro de um restaurante de verdade.** Site, BI, controle financeiro, gorjeta dos garçons, consumo da equipe e apps de relatório, todos feitos para o bar e restaurante Pedacinho do Céu, no sul da Ilha de Florianópolis. Foi daqui que saiu o Tempero PDV.
 
-**Plataforma unificada para controle de estoque, vendas, análises e automação empresarial**
+[![Evolução](https://img.shields.io/badge/Evolu%C3%A7%C3%A3o-Tempero_PDV-142220?style=for-the-badge)](https://github.com/Tempero-PDV)
+[![Equipe](https://img.shields.io/badge/Equipe-funcionarios.restpedacinhodoceu-4f7872?style=for-the-badge)](https://funcionarios.restpedacinhodoceu.com.br)
+[![BI](https://img.shields.io/badge/BI-Streamlit_ao_vivo-FF4B4B?style=for-the-badge)](https://bigdataestacio.streamlit.app)
+[![Extensão](https://img.shields.io/badge/Extens%C3%A3o-Est%C3%A1cio_Florian%C3%B3polis-0B3D91?style=for-the-badge)](https://github.com/Sistemas-de-Informacao-Estacio)
+
+[A história](#a-história) · [O que os sistemas fazem](#o-que-os-sistemas-fazem) · [Em números](#em-números) · [Arquitetura](#arquitetura) · [Stack](#stack) · [Repositórios](#repositórios) · [Como trabalhamos](#como-trabalhamos)
 
 </div>
 
 ---
 
-## 📋 Índice
+### A história
 
-- [Visão Geral](#visão-geral)
-- [Arquitetura do Ecossistema](#arquitetura-do-ecossistema)
-- [Repositórios Oficiais](#repositórios-oficiais)
-- [Banco de Dados Compartilhado (Supabase)](#banco-de-dados-compartilhado-supabase)
-- [Integração entre os Sistemas](#integração-entre-os-sistemas)
-- [Fluxo de Dados](#fluxo-de-dados)
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Ambientes e Deploy](#ambientes-e-deploy)
-- [Padronização de Código e Contribuição](#padronização-de-código-e-contribuição)
-- [Roadmap de Evolução](#roadmap-de-evolução)
-- [Licença e Contato](#licença-e-contato)
-
----
-
-## 🚀 Visão Geral
-
-O **GestaoZe System** é uma organização que mantém dois sistemas interconectados voltados à **gestão de estoque, vendas, relatórios e análise inteligente de dados**.
-
-- 📱 **App Mobile**: voltado para operações diárias e controle de estoque em tempo real.  
-- 🖥️ **Sistema Empresarial Web**: destinado à gestão estratégica, relatórios financeiros, cadastros e administração geral.  
-
-Ambos compartilham o mesmo **banco de dados Supabase**, o que garante sincronização automática e consistência de dados em tempo real.
-
----
-
-## 🧩 Arquitetura do Ecossistema
-
-A plataforma é composta por três camadas principais:
+Tudo começou como projeto de extensão do curso de Sistemas de Informação da Estácio: entender as vendas do
+restaurante a partir dos relatórios do PDV. A análise virou painel, o painel virou sistema, e cada dor do salão, da
+cozinha e do caixa ganhou uma ferramenta própria. Quando as ferramentas ficaram grandes demais para viver separadas,
+elas se juntaram num produto só: o [**Tempero PDV**](https://github.com/Tempero-PDV), que hoje roda no Pedacinho do Céu
+todos os dias.
 
 ```mermaid
-graph TD
-    A[GestaoZe App (Mobile)] -->|API REST| B[(Supabase - PostgreSQL)]
-    C[GestaoZe Web (Sistema Empresarial)] -->|API REST / RPC| B
-    B --> D[Análises com IA e Dashboards]
+timeline
+  title Do relatório em PDF ao PDV
+  Extensão universitária : análise das vendas em Python : painel no Streamlit
+  Ferramentas da casa : gorjeta dos garçons : consumo da equipe : controle de gastos
+  Gestão : BI com as planilhas do PDV : apps financeiros : site e cardápio
+  Produto : Tempero PDV
 ```
 
-### Camadas
+### O que os sistemas fazem
 
-- **Frontend Mobile (React Native + Expo)**  
-  Interface mobile moderna e responsiva com suporte offline e integração nativa a notificações.
+| Salão e equipe | Financeiro e dados | Presença |
+|---|---|---|
+| Divisão da gorjeta (os 10%) entre os garçons por turno | Painel de receitas com tendências, comparativos e previsão de vendas | Site oficial com cardápio, ambiente, localização e chatbot |
+| Consumo dos funcionários com desconto e controle de produtos | BI que consolida as planilhas de consumo e vendas do PDV | Galeria de fotos dos pratos e cardápio em JSON |
+| Meu Salário: o funcionário vê ganhos, dias trabalhados e pagamentos | Automação que lê os relatórios de venda em PDF e gera planilhas Excel | Blog com receitas, novidades e eventos |
+| Gestão de equipe, salários e RH | Controle de gastos por categoria e fornecedor | Apresentação do relatório de extensão |
 
-- **Frontend Web (Next.js ou React)**  
-  Painel administrativo avançado para gestão de múltiplas áreas do negócio.
+### Em números
 
-- **Backend (Supabase)**  
-  API segura, autenticação JWT, triggers SQL e storage integrado.
+| | |
+|---|---|
+| **20** repositórios | **1** restaurante real como laboratório, desde o primeiro relatório |
+| **2** apps Android (vendas e financeiro) | **4** linguagens: TypeScript, Python, JavaScript e HTML |
+| **3** frameworks de painel: React, Angular e Streamlit | **1** produto que nasceu daqui: Tempero PDV |
 
-- **IA e Analytics**  
-  Módulos integrados com o Supabase para análises preditivas, métricas e relatórios dinâmicos.
-
----
-
-## 📁 Repositórios Oficiais
-
-| Repositório | Descrição | Stack |
-|--------------|------------|--------|
-| [📱 `app`](https://github.com/gestaozesystem/app) | Aplicativo Android/iOS para controle operacional de estoque e vendas | React Native + Expo + Supabase |
-| [💼 `web`](https://github.com/gestaozesystem/web) | Sistema empresarial para gestão, relatórios e administração central | Next.js / React + Supabase |
-| [🗄️ `database`](https://github.com/gestaozesystem/database) *(opcional)* | Scripts SQL, schemas e seeds do banco compartilhado | PostgreSQL (Supabase) |
-
-> Ambos os sistemas utilizam **autenticação centralizada, triggers e policies do Supabase**.
-
----
-
-## 🗄️ Banco de Dados Compartilhado (Supabase)
-
-O banco de dados é **único** para todos os ambientes, hospedado no **Supabase**, utilizando **PostgreSQL** como base principal.
-
-### Estrutura Central
-
-```sql
--- WARNING: This schema is for context only and is not meant to be run.
--- Table order and constraints may not be valid for execution.
-
-CREATE TABLE public.admin_users (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  email character varying NOT NULL UNIQUE,
-  username character varying UNIQUE,
-  password_hash character varying NOT NULL,
-  senha character varying,
-  name character varying,
-  nome character varying,
-  role character varying DEFAULT 'admin'::character varying,
-  cargo character varying,
-  is_active boolean DEFAULT true,
-  ativo boolean DEFAULT true,
-  last_login timestamp with time zone,
-  ultimo_acesso timestamp with time zone,
-  created_at timestamp with time zone DEFAULT now(),
-  updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT admin_users_pkey PRIMARY KEY (id)
-);
-CREATE TABLE public.categorias (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  nome character varying NOT NULL UNIQUE,
-  icone character varying DEFAULT '📦'::character varying,
-  ativo boolean DEFAULT true,
-  created_at timestamp with time zone DEFAULT now(),
-  updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT categorias_pkey PRIMARY KEY (id)
-);
-CREATE TABLE public.logs (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  user_id uuid,
-  action character varying NOT NULL,
-  entity_type character varying,
-  entity_id uuid,
-  description text,
-  ip_address inet,
-  user_agent text,
-  metadata jsonb,
-  created_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT logs_pkey PRIMARY KEY (id),
-  CONSTRAINT logs_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.admin_users(id)
-);
-CREATE TABLE public.menu_diario (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  planejamento_semanal_id uuid NOT NULL,
-  menu_item_id uuid NOT NULL,
-  data_planejada date NOT NULL,
-  periodo_refeicao character varying NOT NULL DEFAULT 'almoco'::character varying CHECK (periodo_refeicao::text = ANY (ARRAY['cafe_manha'::character varying::text, 'almoco'::character varying::text, 'jantar'::character varying::text])),
-  quantidade_estimada integer NOT NULL DEFAULT 1,
-  receita_estimada numeric DEFAULT 0,
-  status character varying DEFAULT 'planejado'::character varying CHECK (status::text = ANY (ARRAY['planejado'::character varying::text, 'preparando'::character varying::text, 'pronto'::character varying::text, 'cancelado'::character varying::text])),
-  observacoes text,
-  created_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT menu_diario_pkey PRIMARY KEY (id),
-  CONSTRAINT menu_diario_planejamento_semanal_id_fkey FOREIGN KEY (planejamento_semanal_id) REFERENCES public.planejamento_semanal(id),
-  CONSTRAINT menu_diario_menu_item_id_fkey FOREIGN KEY (menu_item_id) REFERENCES public.menu_items(id)
-);
-CREATE TABLE public.menu_item_ingredientes (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  menu_item_id uuid NOT NULL,
-  produto_id uuid NOT NULL,
-  quantidade numeric NOT NULL CHECK (quantidade > 0::numeric),
-  unidade character varying NOT NULL DEFAULT 'unidade'::character varying,
-  opcional boolean DEFAULT false,
-  observacoes text,
-  created_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT menu_item_ingredientes_pkey PRIMARY KEY (id),
-  CONSTRAINT menu_item_ingredientes_menu_item_id_fkey FOREIGN KEY (menu_item_id) REFERENCES public.menu_items(id),
-  CONSTRAINT menu_item_ingredientes_produto_id_fkey FOREIGN KEY (produto_id) REFERENCES public.produtos(id)
-);
-CREATE TABLE public.menu_items (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  nome character varying NOT NULL,
-  descricao text,
-  categoria_id uuid,
-  preco_venda numeric NOT NULL,
-  custo_ingredientes numeric NOT NULL DEFAULT 0,
-  tempo_preparo integer NOT NULL DEFAULT 0,
-  dificuldade character varying DEFAULT 'medium'::character varying CHECK (dificuldade::text = ANY (ARRAY['easy'::character varying::text, 'medium'::character varying::text, 'hard'::character varying::text])),
-  porcoes integer DEFAULT 1,
-  score_popularidade integer DEFAULT 0 CHECK (score_popularidade >= 0 AND score_popularidade <= 100),
-  disponivel boolean DEFAULT true,
-  destaque boolean DEFAULT false,
-  calorias integer,
-  proteina_g numeric,
-  carboidratos_g numeric,
-  gordura_g numeric,
-  tags ARRAY,
-  criado_por uuid,
-  ativo boolean DEFAULT true,
-  created_at timestamp with time zone DEFAULT now(),
-  updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT menu_items_pkey PRIMARY KEY (id),
-  CONSTRAINT menu_items_categoria_id_fkey FOREIGN KEY (categoria_id) REFERENCES public.categorias(id),
-  CONSTRAINT menu_items_criado_por_fkey FOREIGN KEY (criado_por) REFERENCES public.admin_users(id)
-);
-CREATE TABLE public.movements (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  product_id uuid NOT NULL,
-  type character varying NOT NULL,
-  quantity integer NOT NULL,
-  previous_stock integer,
-  new_stock integer,
-  unit_cost numeric,
-  total_cost numeric,
-  notes text,
-  supplier character varying,
-  invoice_number character varying,
-  created_by uuid,
-  created_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT movements_pkey PRIMARY KEY (id),
-  CONSTRAINT movements_product_id_fkey FOREIGN KEY (product_id) REFERENCES public.produtos(id),
-  CONSTRAINT movements_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.admin_users(id)
-);
-CREATE TABLE public.planejamento_semanal (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  data_inicio date NOT NULL,
-  data_fim date NOT NULL,
-  status character varying DEFAULT 'ativo'::character varying CHECK (status::text = ANY (ARRAY['rascunho'::character varying::text, 'planejado'::character varying::text, 'ativo'::character varying::text, 'concluido'::character varying::text])),
-  observacoes text,
-  receita_estimada numeric DEFAULT 0,
-  criado_por uuid,
-  created_at timestamp with time zone DEFAULT now(),
-  updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT planejamento_semanal_pkey PRIMARY KEY (id),
-  CONSTRAINT planejamento_semanal_criado_por_fkey FOREIGN KEY (criado_por) REFERENCES public.admin_users(id)
-);
-CREATE TABLE public.produtos (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  nome character varying NOT NULL,
-  categoria_id uuid,
-  preco numeric NOT NULL DEFAULT 0,
-  custo numeric DEFAULT 0,
-  current_stock integer DEFAULT 0,
-  estoque_atual integer DEFAULT 0,
-  min_stock integer DEFAULT 0,
-  estoque_minimo integer DEFAULT 0,
-  max_stock integer,
-  unidade character varying DEFAULT 'unidade'::character varying,
-  descricao text,
-  codigo_barras character varying,
-  ativo boolean DEFAULT true,
-  created_by uuid,
-  created_at timestamp with time zone DEFAULT now(),
-  updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT produtos_pkey PRIMARY KEY (id),
-  CONSTRAINT produtos_categoria_id_fkey FOREIGN KEY (categoria_id) REFERENCES public.categorias(id),
-  CONSTRAINT produtos_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.admin_users(id)
-);
-CREATE TABLE public.reports (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  title character varying NOT NULL,
-  type character varying,
-  filters jsonb,
-  data jsonb,
-  generated_by uuid,
-  created_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT reports_pkey PRIMARY KEY (id),
-  CONSTRAINT reports_generated_by_fkey FOREIGN KEY (generated_by) REFERENCES public.admin_users(id)
-);
-CREATE TABLE public.suppliers (
-  id uuid NOT NULL DEFAULT uuid_generate_v4(),
-  name character varying NOT NULL,
-  contact character varying,
-  phone character varying,
-  email character varying,
-  address text,
-  category character varying,
-  status character varying DEFAULT 'active'::character varying CHECK (status::text = ANY (ARRAY['active'::character varying, 'inactive'::character varying]::text[])),
-  last_order timestamp with time zone,
-  products_count integer DEFAULT 0,
-  created_at timestamp with time zone DEFAULT timezone('utc'::text, now()),
-  updated_at timestamp with time zone DEFAULT timezone('utc'::text, now()),
-  CONSTRAINT suppliers_pkey PRIMARY KEY (id)
-);
-```
-
-### Características Técnicas
-
-- 🔐 Autenticação e autorização via **Supabase Auth**
-- 🪄 Funções e políticas de segurança (Row Level Security)
-- 🌐 WebSocket para **sincronização em tempo real**
-- 🧠 Funções RPC para IA e relatórios dinâmicos
-
----
-
-## 🔗 Integração entre os Sistemas
-
-A comunicação entre o app mobile e o sistema web ocorre **diretamente via Supabase API** e **módulos REST**.  
-Ambos compartilham:
-- Estrutura de tabelas e schemas
-- Autenticação centralizada
-- Logs e auditorias
-- Políticas de acesso por roles
-
-### Perfis de Usuário
-
-| Perfil | Acesso no App | Acesso no Sistema Web |
-|--------|----------------|-----------------------|
-| **Administrador** | Total | Total |
-| **Gerente** | Operações e relatórios | Estratégico e financeiro |
-| **Estoque** | Movimentações e produtos | Consulta de dados |
-
----
-
-## 🔄 Fluxo de Dados
+### Arquitetura
 
 ```mermaid
-sequenceDiagram
-  participant U as Usuário
-  participant A as App Mobile
-  participant W as Sistema Web
-  participant S as Supabase DB
-
-  U->>A: Realiza login
-  A->>S: Autentica via Supabase Auth
-  U->>A: Adiciona produto
-  A->>S: POST /products
-  W->>S: Consulta novos produtos
-  S-->>W: Retorna dados sincronizados
-  W->>A: Atualizações via realtime
+flowchart LR
+  PDV["PDV do restaurante<br/>relatórios em PDF e planilhas"] --> ETL["Extração<br/>Python"]
+  ETL --> XLS["Planilhas Excel"]
+  ETL --> BI[("Base consolidada")]
+  BI --> P1["Painéis web<br/>React e Angular"]
+  BI --> P2["Streamlit"]
+  BI --> APP["Apps Android<br/>Expo"]
+  G["Garçons e equipe"] --> GZ["Gorjeta, salário<br/>e consumo"]
+  C["Clientes"] --> SITE["Site, cardápio e blog"]
 ```
 
-O **Supabase Realtime** garante que alterações feitas em um sistema sejam imediatamente refletidas no outro.
+### Stack
 
----
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-## 🧠 Tecnologias Utilizadas
+### Repositórios
 
-| Camada | Tecnologias |
-|--------|--------------|
-| **Mobile App** | React Native, Expo, React Navigation, AsyncStorage |
-| **Web System** | Next.js / React, TailwindCSS, Axios, Chart.js |
-| **Backend** | Supabase (PostgreSQL + Auth + Functions) |
-| **Infraestrutura** | Vercel (Web), Expo Cloud (App), Supabase Hosting |
-| **IA e Analytics** | Modelos integrados no Supabase Functions |
-| **CI/CD** | GitHub Actions |
+#### Gestão e operação
 
----
+| Repositório | O que tem | Acesso |
+|---|---|---|
+| [painel-pedacinho-do-ceu-saas](https://github.com/sistemas-saas-restaurante/painel-pedacinho-do-ceu-saas) | Beach Byte Balance: SaaS de gestão interna para restaurantes, com controle de consumo de funcionários, produtos, pagamentos, relatórios e dashboards analíticos. | privado |
+| [painel-restaurante-angular](https://github.com/sistemas-saas-restaurante/painel-restaurante-angular) | RestaurantFlow: plataforma de gestão de restaurantes em Angular com análise de dados em tempo real, IA, pedidos, cardápio, estoque e relatórios. | privado |
+| [sistema-empresarial-saas](https://github.com/sistemas-saas-restaurante/sistema-empresarial-saas) | Sistema de gestão empresarial SaaS: processa planilhas automaticamente, mostra dados em visualizações interativas, gerencia leads e projetos e inclui site institucional completo. | privado |
+| [controle-gastos](https://github.com/sistemas-saas-restaurante/controle-gastos) | Controle de gastos do restaurante: registro de despesas por categoria, fornecedores, relatórios e gráficos, em React, Vite, TypeScript, Tailwind CSS, shadcn/ui e Supabase. | privado · [site](https://outtake-guide.lovable.app) |
+| [garcons](https://github.com/sistemas-saas-restaurante/garcons) | Sistema web para dividir a gorjeta (os 10%) entre os garçons: cadastro de funcionários, turnos, registro de valores e cálculo automático da distribuição por diferentes critérios. | privado |
+| [salario-funcionario-web](https://github.com/sistemas-saas-restaurante/salario-funcionario-web) | Versão web do Meu Salário: o funcionário acompanha ganhos, dias trabalhados e pagamentos, com React, Vite, Tailwind CSS e Supabase. | privado |
+| [api-restaurant](https://github.com/sistemas-saas-restaurante/api-restaurant) | API REST de restaurante online em Flask, Flask-RESTful, SQLAlchemy e Marshmallow: cardápio, pedidos, clientes e migrações de banco, com documentação da stack. | privado |
 
-## 🌎 Ambientes e Deploy
+#### Dados e BI
 
-| Ambiente | URL | Descrição |
-|-----------|-----|-----------|
-| **Produção** | `https://gestao.restpedacinhodoceu.com.br` | Sistema principal em uso |
-| **Mobile** | `https://expo.dev/@gestaoze/app` | App distribuído via Expo |
-| **Supabase Project** | `https://app.supabase.io/project/gestaoze` | Banco de dados e autenticação |
+| Repositório | O que tem | Acesso |
+|---|---|---|
+| [BI-restaurante-pedacinho-do-ceu](https://github.com/sistemas-saas-restaurante/BI-restaurante-pedacinho-do-ceu) | BI do restaurante Pedacinho do Céu: extrai dados das planilhas de consumo e vendas do PDV, monta a base consolidada em Python e mostra tudo num dashboard web em TypeScript. | privado |
+| [dados-pedacinhodoceu](https://github.com/sistemas-saas-restaurante/dados-pedacinhodoceu) | Sistema de visualização e análise financeira do restaurante Pedacinho do Céu: monitoramento de receitas, tendências e planejamento financeiro com Python e páginas web na Vercel. | privado |
+| [pedacinho-website](https://github.com/sistemas-saas-restaurante/pedacinho-website) | Dashboard financeiro do Pedacinho do Céu: análise das receitas do restaurante com React 18, Webpack 5 e insights automáticos gerados pelo Google Gemini 2.0 Flash. | privado |
+| [pedacinho-do-ceu-app-web-financeiro](https://github.com/sistemas-saas-restaurante/pedacinho-do-ceu-app-web-financeiro) | Plataforma web de análise, visualização e previsão das vendas do restaurante Pedacinho do Céu, em React e TypeScript integrada ao Supabase em tempo real. | privado |
+| [relatorio-vendas-pedacinho-do-ceu](https://github.com/sistemas-saas-restaurante/relatorio-vendas-pedacinho-do-ceu) | Fork do sistema de análise de vendas do Pedacinho do Céu: transforma relatórios do PDV em dashboards e indicadores, com extração em Python, Supabase, versão web e instalador Windows. | privado · fork de [estevam5s/relatorio-vendas-pedacinho-do-ceu](https://github.com/estevam5s/relatorio-vendas-pedacinho-do-ceu) |
+| [relatorio-garcon](https://github.com/sistemas-saas-restaurante/relatorio-garcon) | Automação que extrai dados dos relatórios de vendas em PDF e gera planilhas Excel com o valor total dos acréscimos (salário dos garçons) separado por dia, em Python com página web. | privado |
+| [bigdataestacio.streamlit.app](https://github.com/sistemas-saas-restaurante/bigdataestacio.streamlit.app) | Análise de dados de um bar e restaurante no sul da Ilha de Florianópolis, publicada no Streamlit Cloud: vendas, produtos, clientes e insights para decisões estratégicas, em Python com Pandas e Plotly. | público · [app](https://bigdataestacio.streamlit.app) |
 
-### Variáveis de Ambiente (Padronização)
+#### Apps mobile
 
-```env
-SUPABASE_URL=https://xxxxx.supabase.co
-SUPABASE_ANON_KEY=xxxxx
-API_BASE_URL=https://api.gestaozesystem.com
-ENVIRONMENT=production
-```
+| Repositório | O que tem | Acesso |
+|---|---|---|
+| [apk-relatorio-vendas](https://github.com/sistemas-saas-restaurante/apk-relatorio-vendas) | App Android em Expo para consultar os relatórios de vendas do restaurante no celular: indicadores, gráficos, navegação por abas e gaveta, dados no Supabase e build de APK pelo EAS. | privado |
+| [app-mobile-financeiro-pedacinho-do-ceu](https://github.com/sistemas-saas-restaurante/app-mobile-financeiro-pedacinho-do-ceu) | App mobile financeiro do Pedacinho do Céu em React Native, Expo e TypeScript: receitas, despesas, gráficos e acompanhamento do caixa do restaurante no celular. | privado |
 
----
+#### Site, cardápio e conteúdo
 
-## 🧱 Padronização de Código e Contribuição
+| Repositório | O que tem | Acesso |
+|---|---|---|
+| [restpedacinhodoceu.com.br](https://github.com/sistemas-saas-restaurante/restpedacinhodoceu.com.br) | Site oficial do restaurante Pedacinho do Céu (restpedacinhodoceu.com.br): cardápio, ambiente, localização, contato e chatbot com IA (Dify), responsivo em HTML, CSS e JavaScript, com Docker. | privado |
+| [galeria-imagens-restaurante](https://github.com/sistemas-saas-restaurante/galeria-imagens-restaurante) | Galeria de imagens e cardápio do restaurante Pedacinho do Céu: fotos dos pratos e do ambiente, cardápio em JSON e layout responsivo em Next.js, Tailwind CSS e shadcn/ui. | privado |
+| [blog-pedacinho-do-ceu](https://github.com/sistemas-saas-restaurante/blog-pedacinho-do-ceu) | Blog do restaurante Pedacinho do Céu: receitas, novidades, eventos e histórias da casa, com páginas estáticas, servidor Node.js, SEO e robots.txt, publicado na Vercel. | privado |
+| [apresentacao-relatorio](https://github.com/sistemas-saas-restaurante/apresentacao-relatorio) | Apresentação do relatório do projeto de extensão com o restaurante Pedacinho do Céu: roteiro de extensão, problemas encontrados, soluções desenvolvidas e resultados, em página HTML. | privado |
 
-- Commits seguem o padrão **Conventional Commits**
-- Code style padronizado com **ESLint + Prettier**
-- Pull requests revisados via **GitHub Actions**
-- Estrutura modular: cada repositório possui seu próprio `README.md`, testes e configuração de CI
+### Como trabalhamos
 
-### Contribuindo
+- **O salão manda.** Cada sistema começou com uma dor concreta de quem trabalha no restaurante, não com uma ideia de produto.
+- **Dados reais, protegidos.** Valores de venda e salários nunca vão para repositório público; os painéis leem da base, não do código.
+- **O que deu certo vira produto.** As ferramentas que provaram valor aqui foram reescritas e unificadas no
+  [Tempero PDV](https://github.com/Tempero-PDV).
 
-1. Faça fork do repositório desejado (`app` ou `web`)  
-2. Crie uma branch:  
-   ```bash
-   git checkout -b feature/minha-funcionalidade
-   ```
-3. Envie suas alterações:
-   ```bash
-   git push origin feature/minha-funcionalidade
-   ```
-4. Abra um Pull Request
+### Contato
 
----
+[Tempero PDV](https://github.com/Tempero-PDV) · [estevamsouza.com.br](https://estevamsouza.com.br) · [GitHub @estevam5s](https://github.com/estevam5s) · [contato@estevamsouza.com.br](mailto:contato@estevamsouza.com.br)
 
-## 🛣️ Roadmap de Evolução
-
-| Versão | Novidades Planejadas |
-|---------|----------------------|
-| **1.1.0** | Integração com NFe, módulo financeiro e automação de compras |
-| **1.2.0** | Dashboard do vendedor, módulo multi-empresa |
-| **2.0.0** | IA avançada, integração com ERPs e marketplace interno |
-
----
-
-## 📜 Licença e Contato
-
-Este projeto é licenciado sob a [Licença MIT](LICENSE).  
-
-### 📞 Contato
-
-**GestaoZe System**  
-📧 [suporte@gestaozesystem.com](mailto:suporte@gestaozesystem.com)  
-🌐 [gestaozesystem.com](https://gestaozesystem.com)  
-📱 [WhatsApp](https://wa.me/5511999999999)  
-
----
-
-<div align="center">
-  <small>© 2025 GestaoZe System — Plataforma integrada para controle e inteligência empresarial</small>
-</div>
+<sub>© Estevam Souza · Sistemas Restaurante Pedacinho do Céu</sub>
