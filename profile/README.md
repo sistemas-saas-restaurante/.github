@@ -9,7 +9,7 @@
 [![Evolução](https://img.shields.io/badge/Evolu%C3%A7%C3%A3o-Tempero_PDV-142220?style=for-the-badge)](https://github.com/Tempero-PDV)
 [![Equipe](https://img.shields.io/badge/Equipe-funcionarios.restpedacinhodoceu-4f7872?style=for-the-badge)](https://funcionarios.restpedacinhodoceu.com.br)
 [![BI](https://img.shields.io/badge/BI-Streamlit_ao_vivo-FF4B4B?style=for-the-badge)](https://bigdataestacio.streamlit.app)
-[![Extensão](https://img.shields.io/badge/Extens%C3%A3o-Est%C3%A1cio_Florian%C3%B3polis-0B3D91?style=for-the-badge)](https://github.com/Sistemas-de-Informacao-Estacio)
+[![Extensão](https://img.shields.io/badge/Extens%C3%A3o-Est%C3%A1cio_Florian%C3%B3polis-0B3D91?style=for-the-badge)](https://github.com/ltd-estacio)
 
 [A história](#a-história) · [O que os sistemas fazem](#o-que-os-sistemas-fazem) · [Em números](#em-números) · [Arquitetura](#arquitetura) · [Stack](#stack) · [Repositórios](#repositórios) · [Como trabalhamos](#como-trabalhamos)
 
